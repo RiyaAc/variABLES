@@ -15,3 +15,10 @@ variables:
 steps:
 - script: |
     echo $(databaseServerName)
+- bash: echo"##vso[task.setvariable.variable=databaseServerName]server5000"
+- script: |
+     echo: $(databaseServerName)
+#above value is evaluated at runtime - when script is running
+- script: |
+       echo: ((variables.databaseServerName))
+#above value is evaluated at compile time
